@@ -46,7 +46,10 @@ class CityDropDownWidget extends StatelessWidget {
             ),
           ),
           onChanged: (value) {
-            cubit.changeValue(value);
+            final selectedCity = cubit.cities.firstWhere(
+              (city) => city.id.toString() == value,
+            );
+            cubit.changeValue(selectedCity);
           },
         ),
       ],

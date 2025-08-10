@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:injectable/injectable.dart';
 import 'package:task/core/api/api_consumer.dart';
 import 'package:task/core/api/base_response.dart';
@@ -23,15 +25,16 @@ class SearchRemoteDataSourceImpl extends SearchRemoteDataSource {
   }) async {
     Map<String, dynamic> body = {
       if (param.cityId != null) 'city_id': param.cityId,
+
       if (param.search != null && param.search!.isNotEmpty)
         'search': param.search,
       if (param.type != null && param.type!.isNotEmpty) 'type': param.type,
     };
 
     if (param.subCategories?.isNotEmpty ?? false) {
-      body.addAll({
-        'sub_categories': param.subCategories!.map((id) => {'id': id}).toList(),
-      });
+      body['sub_categories'] = jsonEncode(
+        param.subCategories!.map((id) => {'id': id}).toList(),
+      );
     }
 
     BaseResponse response = await apiConsumer.post(
@@ -66,7 +69,7 @@ class SearchRemoteDataSourceImpl extends SearchRemoteDataSource {
   Future<List<SubCategoryModel>> fetchSubCategories() async {
     BaseResponse response = await apiConsumer.get(ApiConstants.subcategories);
     if (response.status == true) {
-      return (response.data as List)
+      return response.data
           .map<SubCategoryModel>((json) => SubCategoryModel.fromJson(json))
           .toList();
     } else {

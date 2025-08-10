@@ -31,19 +31,18 @@ class SearchCubit extends Cubit<SearchState> {
   changeMainSection(int index) {
     if (mainSactionIndex != index) {
       mainSactionIndex = index;
-      emit(ChangeMainSactionIndex(
-        index: mainSactionIndex!,
-      ));
+      emit(ChangeMainSactionIndex(index: mainSactionIndex!));
     }
   }
 
   String? dropDownVal;
 
-  void changeValue(value) {
-    if (dropDownVal != value) {
-      dropDownVal = value;
-      emit(ChangedropDownValue(value: dropDownVal!));
-    }
+  CityModel? selectedCity;
+
+  void changeValue(CityModel city) {
+    selectedCity = city;
+    dropDownVal = city.name;
+    emit(ChangedropDownValue(value: dropDownVal!));
   }
 
   bool isGrid = false;
@@ -104,7 +103,7 @@ class SearchCubit extends Cubit<SearchState> {
       final result = await repository.fetchCompanies(
         page: page,
         param: SearchParam(
-          cityId: _getCityIdByName(dropDownVal),
+          cityId: _getCityIdByName(),
           type: _getCategoryType(),
           search: searchController.text.isEmpty ? null : searchController.text,
           subCategories: subCategoriesIds,
@@ -151,14 +150,7 @@ class SearchCubit extends Cubit<SearchState> {
     }
   }
 
-  int? _getCityIdByName(String? cityName) {
-    if (cityName == null || cities.isEmpty) return null;
-    for (final city in cities) {
-      if (city.name == cityName) return city.id;
-    }
-    return null;
-  }
-
+  int? _getCityIdByName() => selectedCity?.id;
   String? _getCategoryType() {
     return mainSactionIndex == null
         ? null
