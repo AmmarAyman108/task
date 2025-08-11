@@ -9,8 +9,6 @@ import 'package:task/app.dart';
 import 'package:task/core/di/di.dart';
 import 'package:task/core/framework/bloc_observer.dart';
 
-import 'core/util/routing/app_router.dart';
-
 /// Easy Localization
 /// dart run easy_localization:generate -S assets/translations
 /// dart run easy_localization:generate -f keys -o locale_keys.g.dart -S assets/translations
@@ -27,13 +25,7 @@ void main() async {
       ]);
       if (Platform.isIOS) {
         SystemChrome.setSystemUIOverlayStyle(
-          const SystemUiOverlayStyle(
-            statusBarColor: Colors.transparent,
-            statusBarIconBrightness: Brightness.dark,
-            statusBarBrightness: Brightness.dark,
-            systemNavigationBarColor: Colors.white,
-            systemNavigationBarIconBrightness: Brightness.dark,
-          ),
+          const SystemUiOverlayStyle(statusBarIconBrightness: Brightness.light),
         );
       }
 
@@ -50,7 +42,7 @@ void main() async {
           supportedLocales: const [Locale('ar'), Locale('en')],
           path: 'assets/translations',
           startLocale: const Locale('ar'),
-          child: App(appRouter: AppRouter()),
+          child: App(),
         ),
       );
     },

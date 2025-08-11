@@ -11,7 +11,7 @@ abstract class  LocaleKeys {
   static const loadFailed = 'loadFailed';
   static const releaseToLoadMore = 'releaseToLoadMore';
   static const emptyData = 'emptyData';
-  static const emptySalons = 'emptySalons';
+  static const noCopmanies = 'noCopmanies';
   static const problemImage = 'problemImage';
   static const unKnownError = 'unKnownError';
   static const cacheError = 'cacheError';
@@ -21,21 +21,16 @@ abstract class  LocaleKeys {
   static const timeOutError = 'timeOutError';
   static const youShouldInternet = 'youShouldInternet';
   static const youShouldGlobalProblem = 'youShouldGlobalProblem';
-  static const companies = 'companies';
-  static const hello = 'hello';
-  static const welcome = 'welcome';
   static const sortBy = 'sortBy';
   static const clear = 'clear';
-  static const mainSection = 'mainSection';
-  static const subSection = 'subSection';
-  static const price = 'price';
-  static const rating = 'rating';
   static const city = 'city';
-  static const search = 'search';
+  static const provider = 'provider';
+  static const services = 'services';
   static const noData = 'noData';
   static const noDataDesc = 'noDataDesc';
   static const office = 'office';
   static const person = 'person';
+  static const reSearch = 'reSearch';
   static const selectCity = 'selectCity';
 
 }

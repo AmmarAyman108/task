@@ -2,15 +2,21 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:task/core/util/extensions/themes.dart';
-import 'package:task/features/search/presentation/cubit/search_cubit.dart';
+import 'package:task/features/search/data/models/city_model.dart';
 import 'package:task/features/search/presentation/views/widgets/custom_drop_down_field.dart';
 import 'package:task/generated/locale_keys.g.dart';
 
 class CityDropDownWidget extends StatelessWidget {
-  const CityDropDownWidget({super.key, required this.cubit});
+  const CityDropDownWidget({
+    super.key,
+    required this.cities,
+    required this.dropDownVal,
+    required this.onChanged,
+  });
 
-  final SearchCubit cubit;
-
+  final List<CityModel> cities;
+  final String? dropDownVal;
+  final void Function(String?) onChanged;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -31,26 +37,17 @@ class CityDropDownWidget extends StatelessWidget {
           ),
         ),
         CustomDropDownField(
-          value: cubit.dropDownVal,
+          value: dropDownVal,
           hintText: LocaleKeys.selectCity.tr(),
           autoValidateMode: AutovalidateMode.onUserInteraction,
-
           items: List.generate(
-            cubit.cities.length,
+            cities.length,
             (index) => DropdownMenuItem(
-              value: cubit.cities[index].id.toString(),
-              child: Text(
-                cubit.cities[index].name!,
-                style: context.style.bodyMedium,
-              ),
+              value: cities[index].id.toString(),
+              child: Text(cities[index].name!, style: context.style.bodyMedium),
             ),
           ),
-          onChanged: (value) {
-            final selectedCity = cubit.cities.firstWhere(
-              (city) => city.id.toString() == value,
-            );
-            cubit.changeValue(selectedCity);
-          },
+          onChanged: onChanged,
         ),
       ],
     );

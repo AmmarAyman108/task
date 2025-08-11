@@ -18,7 +18,7 @@ class FilterSheetAppBar extends StatelessWidget {
           width: 48.w,
           height: 4.h,
           decoration: BoxDecoration(
-            color: context.color.surfaceContainerHighest,
+            color: context.color.surfaceContainer,
             borderRadius: BorderRadius.circular(2.r),
           ),
         ),
@@ -27,14 +27,14 @@ class FilterSheetAppBar extends StatelessWidget {
           children: [
             Text(
               LocaleKeys.sortBy.tr(),
-              style: context.style.titleLarge!.copyWith(
+              style: context.style.titleMedium!.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ),
             Text(
               LocaleKeys.clear.tr(),
               style: context.style.bodyMedium!.copyWith(
-                color: context.color.errorContainer,
+                color: context.color.error,
                 fontWeight: FontWeight.bold,
               ),
             ).onTap(function: onClear),

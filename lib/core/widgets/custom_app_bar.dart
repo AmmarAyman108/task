@@ -1,20 +1,23 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:task/core/constants/app_assets.dart';
 import 'package:task/core/util/extensions/media_query.dart';
-import 'package:task/generated/locale_keys.g.dart';
+import 'package:task/core/util/extensions/themes.dart';
 
-class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
+class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final BuildContext context;
   final bool isGrid;
+  final Color? color;
+  final String title;
   final void Function()? onPressed;
-  const SearchAppBar({
+  const CustomAppBar({
     super.key,
     required this.isGrid,
     required this.context,
+    required this.title,
     required this.onPressed,
+    this.color,
   });
 
   @override
@@ -23,8 +26,8 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
       bottom: false,
       child: Container(
         padding: EdgeInsetsDirectional.only(
-          top: 10.h,
-          bottom: 25.h,
+          top: 20.h,
+          bottom: 20.h,
           start: 15.w,
         ),
         decoration: BoxDecoration(
@@ -32,13 +35,12 @@ class SearchAppBar extends StatelessWidget implements PreferredSizeWidget {
             bottomLeft: Radius.circular(12.r),
             bottomRight: Radius.circular(12.r),
           ),
+          color: color ?? context.color.primary,
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              LocaleKeys.companies.tr(),
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
+            Text(title, style: context.style.titleMedium),
             Spacer(),
             IconButton(
               onPressed: onPressed,

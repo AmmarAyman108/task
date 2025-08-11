@@ -21,17 +21,11 @@ class CustomTextFormField extends StatelessWidget {
     return TextFormField(
       onChanged: onChanged,
       controller: controller,
-      style: context.style.bodyLarge!.copyWith(
-        fontSize: 16.sp,
-        color: context.color.tertiary,
-        fontWeight: FontWeight.w500,
-      ),
+      style: context.style.bodySmall,
       cursorHeight: 18.h,
       decoration: InputDecoration(
-        contentPadding: EdgeInsets.symmetric(horizontal: 0.w),
         filled: true,
-
-        fillColor: context.color.secondary,
+        fillColor: context.color.scrim,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(50.r),
           borderSide: BorderSide(color: context.color.outline),
@@ -45,17 +39,16 @@ class CustomTextFormField extends StatelessWidget {
           borderSide: BorderSide(color: context.color.outline),
         ),
         hintText: LocaleKeys.searchThereOnCompanyOrIndevidual.tr(),
-        hintStyle: context.style.bodyLarge!.copyWith(
-          fontSize: 11.sp,
+        hintStyle: context.style.bodySmall!.copyWith(
           color: context.color.tertiary,
-          fontWeight: FontWeight.w500,
         ),
         prefixIconConstraints: BoxConstraints(maxHeight: 16.h, minWidth: 16.w),
 
         prefixIcon: Padding(
-          padding: EdgeInsetsDirectional.only(start: 16.w),
+          padding: EdgeInsetsDirectional.only(start: 20.w),
           child: SvgPicture.asset(
             AppAssets.searchIcon,
+
             width: 13.w,
             height: 13.h,
           ),

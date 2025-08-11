@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:task/core/constants/app_assets.dart';
 
 class CustomDropDownField extends StatelessWidget {
   final List<DropdownMenuItem<String>> items;
@@ -24,11 +26,7 @@ class CustomDropDownField extends StatelessWidget {
     return DropdownButtonFormField<String>(
       dropdownColor: Theme.of(context).colorScheme.surface,
       value: items.any((item) => item.value == value) ? value : null,
-      icon: Icon(
-        Icons.arrow_drop_down,
-        size: 22.r,
-        color: Theme.of(context).colorScheme.onError,
-      ),
+      icon: SvgPicture.asset(AppAssets.dropDownIcon),
       items: items,
       hint: Text(
         hintText,

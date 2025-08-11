@@ -1,46 +1,39 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:task/features/search/presentation/cubit/search_cubit.dart';
-import 'package:task/features/search/presentation/views/widgets/category_widget.dart';
-import 'package:task/generated/locale_keys.g.dart';
+import 'package:task/core/util/extensions/themes.dart';
+import 'package:task/features/search/data/models/sub_category_model.dart';
+import 'package:task/features/search/presentation/views/widgets/sub_category_list_widget.dart';
 
-class MainSectionCategoryWidget extends StatelessWidget {
-  final SearchCubit cubit;
+class SubCategorySectionWidget extends StatelessWidget {
+  final String title;
+  final List<SubCategoryModel> subCategoryModel;
+  final List<int> selectedIds;
+  final void Function(int index)? onTap;
 
-  const MainSectionCategoryWidget({super.key, required this.cubit});
+  const SubCategorySectionWidget({
+    super.key,
+    required this.title,
+    required this.subCategoryModel,
+    required this.selectedIds,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: 14.h,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Align(
           alignment: Alignment.centerRight,
           child: Padding(
             padding: EdgeInsets.only(bottom: 8.h),
-            child: Text(
-              LocaleKeys.mainSection.tr(),
-              style: TextStyle(
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w600,
-                color: Colors.black,
-              ),
-            ),
+            child: Text(title, style: context.style.titleMedium),
           ),
         ),
-        Wrap(
-          direction: Axis.horizontal,
-          runSpacing: 15.h,
-          children: List.generate(
-            cubit.mainCategoriesMainSection.length,
-            (index) => CategoryWidget(
-              title: cubit.mainCategoriesMainSection[index].name,
-              isSelect: cubit.mainSactionIndex == index,
-              onTap: () => cubit.changeMainSection(index),
-            ),
-          ),
+        SubCategoryListWidget(
+          subCategoryModel: subCategoryModel,
+          selectedIds: selectedIds,
+          onTap: onTap,
         ),
       ],
     );

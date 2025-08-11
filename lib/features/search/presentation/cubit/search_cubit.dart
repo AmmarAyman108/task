@@ -1,8 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-// import 'package:easy_localization/easy_localization.dart';
-// import 'package:flutter/cupertino.dart';
 import 'package:injectable/injectable.dart';
 import 'package:task/core/models/pagination_model.dart';
 import 'package:task/core/util/extensions/widgets.dart';
@@ -23,21 +21,33 @@ class SearchCubit extends Cubit<SearchState> {
 
   SearchCubit(this.repository) : super(SearchInitial());
 
-  List<SubCategoryModel> mainCategoriesMainSection = [
-    SubCategoryModel(name: LocaleKeys.person.tr()),
-    SubCategoryModel(name: LocaleKeys.office.tr()),
+  List<SubCategoryModel> providerList = [
+    SubCategoryModel(name: LocaleKeys.person.tr(), id: 0),
+    SubCategoryModel(name: LocaleKeys.office.tr(), id: 1),
   ];
-  int? mainSactionIndex;
-  changeMainSection(int index) {
-    if (mainSactionIndex != index) {
-      mainSactionIndex = index;
-      emit(ChangeMainSactionIndex(index: mainSactionIndex!));
+  int? providerIndex;
+
+  List<SubCategoryModel> servicesList = [];
+  List<CityModel> cities = [];
+  List<int> serviceIdsList = [];
+
+  PaginationModel<CompanyModel>? paginationModel;
+  List<CompanyModel> companyList = [];
+
+  int page = 1;
+  String? dropDownVal;
+  CityModel? selectedCity;
+
+  RefreshController refreshController = RefreshController();
+
+  bool isGrid = false;
+
+  void changeMainSection(int index) {
+    if (providerIndex != index) {
+      providerIndex = index;
+      emit(ChangeMainSactionIndex(index: providerIndex!));
     }
   }
-
-  String? dropDownVal;
-
-  CityModel? selectedCity;
 
   void changeValue(CityModel city) {
     selectedCity = city;
@@ -45,44 +55,35 @@ class SearchCubit extends Cubit<SearchState> {
     emit(ChangedropDownValue(value: dropDownVal!));
   }
 
-  bool isGrid = false;
-  List<SubCategoryModel> subSectioncategories = [];
-  List<CityModel> cities = [];
-  List<int> subCategoriesIds = [];
-
-  PaginationModel<CompanyModel>? paginationModel;
-  List<CompanyModel> companyList = [];
-  int page = 1;
-
-  RefreshController refreshController = RefreshController();
-
   void changeView() {
     isGrid = !isGrid;
     emit(ChangeViewState());
   }
 
   void changeSubCategory(int id) {
-    if (subCategoriesIds.contains(id)) {
-      subCategoriesIds.remove(id);
+    if (serviceIdsList.contains(id)) {
+      serviceIdsList.remove(id);
     } else {
-      subCategoriesIds.add(id);
+      serviceIdsList.add(id);
     }
     emit(ChangeViewState());
   }
 
   Future<void> fetchSubCategories(BuildContext context) async {
     emit(GetDataLoading());
+
     final result = await repository.fetchSubCategories();
     result.fold((failure) => emit(GetDataFailure(error: failure.message)), (
       categories,
     ) {
-      subSectioncategories = categories;
+      servicesList = categories;
       fetchCities(context);
     });
   }
 
   Future<void> fetchCities(BuildContext context) async {
     emit(GetDataLoading());
+
     final result = await repository.fetchCities();
     result.fold((failure) => emit(GetDataFailure(error: failure.message)), (
       cities,
@@ -106,7 +107,7 @@ class SearchCubit extends Cubit<SearchState> {
           cityId: _getCityIdByName(),
           type: _getCategoryType(),
           search: searchController.text.isEmpty ? null : searchController.text,
-          subCategories: subCategoriesIds,
+          subCategories: serviceIdsList,
         ),
       );
 
@@ -151,12 +152,10 @@ class SearchCubit extends Cubit<SearchState> {
   }
 
   int? _getCityIdByName() => selectedCity?.id;
+
   String? _getCategoryType() {
-    return mainSactionIndex == null
-        ? null
-        : mainSactionIndex == 0
-        ? 'person'
-        : 'office';
+    if (providerIndex == null) return null;
+    return providerIndex == 0 ? 'person' : 'office';
   }
 
   void clearData() {
@@ -183,13 +182,13 @@ class SearchCubit extends Cubit<SearchState> {
     }
   }
 
-  clearFilter() {
-    if (dropDownVal != null &&
-        mainSactionIndex != null &&
-        subCategoriesIds.isNotEmpty) {
+  void clearFilter() {
+    if (dropDownVal != null ||
+        providerIndex != null ||
+        serviceIdsList.isNotEmpty) {
       dropDownVal = null;
-      mainSactionIndex = null;
-      subCategoriesIds.clear();
+      providerIndex = null;
+      serviceIdsList.clear();
       emit(ChangeViewState());
     }
   }

@@ -19,20 +19,22 @@ class CustomError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Padding(
-        padding: EdgeInsets.all(16.w),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CustomPartOfCustomError(error: error),
-            SizedBox(height: 24.h),
-            CustomButton(
-              text: buttonText ?? LocaleKeys.retry.tr(),
-              onPressed: retry,
-            ),
-          ],
+    return Center(
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.all(16.w),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CustomPartOfCustomError(error: error),
+              SizedBox(height: 24.h),
+              CustomButton(
+                text: buttonText ?? LocaleKeys.retry.tr(),
+                onPressed: retry,
+              ),
+            ],
+          ),
         ),
       ),
     );

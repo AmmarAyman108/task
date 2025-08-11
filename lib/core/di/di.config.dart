@@ -31,8 +31,6 @@ import 'package:task/features/search/data/repository/search_repository_impl.dart
     as _i524;
 import 'package:task/features/search/presentation/cubit/search_cubit.dart'
     as _i573;
-import 'package:task/features/splash/presentation/cubit/splash_cubit.dart'
-    as _i77;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -46,7 +44,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => injectionModule.prefs,
       preResolve: true,
     );
-    gh.factory<_i77.SplashCubit>(() => _i77.SplashCubit());
     gh.lazySingleton<_i161.InternetConnection>(
       () => injectionModule.internetConnection,
     );

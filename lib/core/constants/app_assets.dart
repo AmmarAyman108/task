@@ -15,4 +15,7 @@ class AppAssets {
   static const String rseen = '$path/rseen.svg';
   static const String errorImageIcon = '$path/error_image_icon.svg';
   static const String searchIcon = '$path/search.svg';
+  static const String dropDownIcon = '$path/drop_down_icon.svg';
+  static const String location = '$path/location_icon.svg';
+  static const String star = '$path/star.svg';
 }
